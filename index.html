@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Gerilim Düşüm ΔU">
+<meta name="apple-mobile-web-app-title" content="Marin Elektrik">
 <meta name="theme-color" content="#0f4c81">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='28' font-weight='700'%3E%CE%94U%3C/text%3E%3C/svg%3E">
-<title>Gerilim Düşümü Hesabı (24V / 230V / 400V / 440V)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700'%3E%CE%94U%3C/text%3E%3C/svg%3E">
+<title>Marin Gerilim Düşümü &amp; Kablo Seçim Robotu</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -36,13 +36,13 @@
     font-size: 14px;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 16px 36px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px 14px 36px; }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
   h1 { margin: 0; font-size: 20px; color: var(--primary); letter-spacing: -0.2px; }
-  .sub { font-size: 12.5px; color: var(--muted); }
+  .sub { font-size: 12.2px; color: var(--muted); }
   .mode-pill {
     display: inline-flex; background: #e3e9f1; border-radius: 8px; padding: 3px; gap: 3px;
   }
@@ -51,7 +51,22 @@
     font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
   }
   .mode-pill button.active { background: var(--primary); color: #fff; }
-  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+
+  .app-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+    background: #e5ecf4; padding: 4px; border-radius: 10px;
+  }
+  .app-nav button {
+    border: none; background: transparent; padding: 10px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    transition: 0.15s;
+  }
+  .app-nav button.active {
+    background: #fff; color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15,35,60,0.10);
+  }
+
+  .grid { display: grid; grid-template-columns: 365px 1fr; gap: 16px; align-items: start; }
   @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -71,7 +86,7 @@
   .volt-btn.active { border-color: var(--primary); background: var(--primary-soft); }
   .volt-btn.active strong { color: var(--primary); }
   .field { margin-bottom: 11px; }
-  .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; gap: 6px; }
   .field label span { font-weight: 400; color: var(--muted); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row-inline { display: flex; gap: 6px; }
@@ -93,7 +108,7 @@
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
   }
   .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .kpi .val { font-size: 21px; font-weight: 800; margin: 3px 0 2px; }
+  .kpi .val { font-size: 20px; font-weight: 800; margin: 3px 0 2px; }
   .kpi .det { font-size: 11.5px; color: var(--muted); }
   .kpi.ok { border-left: 4px solid var(--ok); }
   .kpi.ok .val { color: var(--ok); }
@@ -115,22 +130,24 @@
   .cbox-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
   .cbox-title { font-size: 12.5px; font-weight: 700; }
   .badge {
-    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap;
   }
   .b-ok { background: var(--ok-bg); color: var(--ok); }
   .b-warn { background: var(--warn-bg); color: var(--warn); }
   .b-bad { background: var(--bad-bg); color: var(--bad); }
   .b-na { background: #e9eef4; color: var(--muted); }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
   .cbox p { margin: 0; font-size: 11.8px; color: var(--muted); }
   .trick-box {
     background: #eef5fc; border: 1px solid #c9dff5; border-left: 4px solid var(--primary);
     border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 10px;
   }
   .trick-box strong { color: var(--primary); }
-  .motor-box {
+  .motor-box, .warn-box {
     background: #fff8eb; border: 1px solid #f0d7a7; border-left: 4px solid var(--warn);
-    border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-top: 10px; display: none;
+    border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-top: 10px;
   }
+  .motor-box { display: none; }
   .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 12px; overflow-x: auto; }
   .tab-btn {
     border: none; background: transparent; padding: 9px 12px; font-size: 13px; font-weight: 700;
@@ -142,7 +159,7 @@
   .tab-pane.active { display: block; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { padding: 8px 8px; border-bottom: 1px solid #edf1f5; text-align: right; }
-  th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: #f8fafc; }
+  th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: #f8fafc; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
   tbody tr.clickable { cursor: pointer; }
   tbody tr.clickable:hover { background: #f2f7fc; }
@@ -153,9 +170,40 @@
     border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
   .btn-primary:active { opacity: 0.85; }
+  .btn-outline {
+    border: 1px solid var(--primary); background: #fff; color: var(--primary); padding: 6px 11px;
+    border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
   pre {
     background: #f6f8fb; border: 1px solid var(--border); border-radius: 8px;
     padding: 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; margin: 10px 0 0;
+  }
+
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .rec-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: #fbfcfe;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .rec-card.best { border: 2px solid var(--ok); background: #f4fbf7; }
+  .rec-card.alt { border-left: 4px solid var(--primary); }
+  .rec-card.big { border-left: 4px solid var(--warn); }
+  .rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .rec-code { font-size: 17px; font-weight: 800; color: var(--text); }
+  .rec-brand { font-size: 11.8px; color: var(--primary); font-weight: 700; margin-top: 2px; }
+  .rec-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: rgba(255,255,255,0.85); border: 1px solid #e6ecf3; border-radius: 7px; padding: 8px;
+    font-size: 12px;
+  }
+  .rec-metrics div span { display: block; font-size: 10.8px; color: var(--muted); }
+  .rec-metrics div strong { font-size: 12.8px; color: var(--text); }
+  .rec-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rec-note { font-size: 11.5px; color: var(--muted); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .chip {
+    font-size: 11.5px; background: #eef3f9; color: var(--text); padding: 4px 9px;
+    border-radius: 99px; font-weight: 600;
   }
   .hidden { display: none !important; }
 </style>
@@ -164,8 +212,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Atmaca Gerilim Düşümü Simülatörü</h1>
-      <div class="sub">IEC 60228 · IEC 60092-352 (Tablo B.4) · BV / RINA / DNV / TL / ABS / ISO 13297 / ABYC E-11</div>
+      <h1>Marin Elektrik Hesap &amp; Kablo Seçim Robotu</h1>
+      <div class="sub">IEC 60228 · IEC 60092-352 / 353 · Üntel &amp; Unika · BV / RINA / DNV / TL / ABS / ISO 13297</div>
     </div>
     <div class="mode-pill" title="Klas Modu: 90°C worst-case | Saha Modu: Gerçek işletme sıcaklığı T_op">
       <button id="mKlas" class="active" onclick="setMode('klas')">Klas / Onay (90°C)</button>
@@ -173,8 +221,13 @@
     </div>
   </header>
 
-  <div class="grid">
-    <!-- SOL PANEL: GİRİŞLER -->
+  <div class="app-nav">
+    <button id="navDrop" class="active" onclick="switchApp('drop')">⚡ Gerilim Düşümü Hesabı</button>
+    <button id="navRobot" onclick="switchApp('robot')">🔌 Kablo Seçim Robotu (Üntel / Unika)</button>
+  </div>
+
+  <!-- BÖLÜM 1: GERİLİM DÜŞÜMÜ HESAPLAYICI -->
+  <div id="viewDrop" class="grid">
     <div class="card">
       <div class="sec-title">1. Sistem Gerilimi</div>
       <div class="volt-bar">
@@ -204,6 +257,7 @@
             <option value="A">A</option>
             <option value="W">W</option>
             <option value="kW">kW</option>
+            <option value="kVA">kVA</option>
           </select>
         </div>
       </div>
@@ -220,6 +274,8 @@
             <option value="2">2 × Paralel</option>
             <option value="3">3 × Paralel</option>
             <option value="4">4 × Paralel</option>
+            <option value="5">5 × Paralel</option>
+            <option value="6">6 × Paralel</option>
           </select>
         </div>
       </div>
@@ -270,6 +326,7 @@
             <select id="groupFactor" onchange="calc()">
               <option value="1.00">≤ 6 kablo (k_g = 1.00)</option>
               <option value="0.85">&gt; 6 kablo demet (k_g = 0.85)</option>
+              <option value="0.80">Sıkı demet / sıcak tavan (k_g = 0.80)</option>
             </select>
           </div>
         </div>
@@ -317,7 +374,6 @@
       </details>
     </div>
 
-    <!-- SAĞ PANEL: SONUÇLAR -->
     <div>
       <div class="kpis">
         <div class="kpi" id="kpiDrop">
@@ -343,7 +399,6 @@
         </div>
       </div>
 
-      <!-- KLAS MATRİSİ -->
       <div class="card" style="margin-bottom:14px;">
         <div class="sec-title">Klas &amp; Standart Uygunluk Matrisi</div>
         <div class="class-grid" id="classMatrix"></div>
@@ -351,11 +406,10 @@
         <div class="motor-box" id="motorBox"></div>
       </div>
 
-      <!-- SEKMELER -->
       <div class="card">
         <div class="tabs">
-          <button class="tab-btn active" onclick="openTab('tTable', this)">Kesit Karşılaştırma (Tıkla Seç)</button>
-          <button class="tab-btn" onclick="openTab('tCompare', this)">Yöntem Kıyaslama &amp; Rapor</button>
+          <button class="tab-btn active" onclick="openTab('viewDrop','tTable', this)">Kesit Karşılaştırma (Tıkla Seç)</button>
+          <button class="tab-btn" onclick="openTab('viewDrop','tCompare', this)">Yöntem Kıyaslama &amp; Rapor</button>
         </div>
 
         <div id="tTable" class="tab-pane active" style="overflow-x:auto;">
@@ -392,9 +446,281 @@
           </div>
           <div class="copy-bar">
             <span class="sub">Klas dosyası / e-posta için kopyalanabilir hesap dökümü:</span>
-            <button class="btn-primary" id="btnCopy" onclick="copyReport()">Raporu Kopyala</button>
+            <button class="btn-primary" id="btnCopy" onclick="copyText('reportBox','btnCopy','Raporu Kopyala')">Raporu Kopyala</button>
           </div>
           <pre id="reportBox"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 2: GEMİ KABLO SEÇİM ROBOTU (ÜNTEL & UNİKA) -->
+  <div id="viewRobot" class="grid hidden">
+    <div class="card">
+      <div class="sec-title">1. Sistem &amp; Yük Girişi</div>
+      <div class="volt-bar">
+        <button class="volt-btn" data-rsys="dc24" onclick="setRSys('dc24')"><strong>24V</strong><span>DC</span></button>
+        <button class="volt-btn" data-rsys="ac230" onclick="setRSys('ac230')"><strong>230V</strong><span>1~ AC</span></button>
+        <button class="volt-btn active" data-rsys="ac400" onclick="setRSys('ac400')"><strong>400V</strong><span>3~ AC</span></button>
+        <button class="volt-btn" data-rsys="ac440" onclick="setRSys('ac440')"><strong>440V</strong><span>3~ AC</span></button>
+      </div>
+
+      <div class="field">
+        <label>Güç / Akım / Kapasite <span id="rCalcHint"></span></label>
+        <div class="row-inline">
+          <input type="number" id="rLoadVal" value="250" min="0.1" step="any" inputmode="decimal" oninput="calcRobot()">
+          <select id="rLoadUnit" style="width:94px" onchange="onRUnitChange()">
+            <option value="kVA">kVA</option>
+            <option value="kW">kW</option>
+            <option value="A">A</option>
+            <option value="Ah">Ah</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field hidden" id="rAhBox">
+        <label>Akü Deşarj / Şarj Hızı (C-Rate) <span>I = Ah × C</span></label>
+        <div class="row2">
+          <select id="rCRatePreset" onchange="onCRatePreset()">
+            <option value="0.2">0.2C (5 saat · Şarj/Normal)</option>
+            <option value="0.5">0.5C (2 saat · Orta Yük)</option>
+            <option value="1.0" selected>1.0C (1 saat · Yüksek Deşarj)</option>
+            <option value="2.0">2.0C (30 dk · Ağır/Bow Thruster)</option>
+            <option value="custom">Özel C Değeri</option>
+          </select>
+          <input type="number" id="rCRateVal" value="1.0" min="0.05" max="10" step="0.05" inputmode="decimal" oninput="calcRobot()">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Tek Yön Mesafe <span>(m)</span></label>
+          <input type="number" id="rLength" value="25" min="1" step="1" inputmode="decimal" oninput="calcRobot()">
+        </div>
+        <div class="field">
+          <label>Tersane Max Kesit <span>(Tercih)</span></label>
+          <select id="rMaxPref" onchange="calcRobot()">
+            <option value="70">≤ 70 mm² (Çok Esnek)</option>
+            <option value="95" selected>≤ 95 mm² (Tersane Pratiği)</option>
+            <option value="120">≤ 120 mm²</option>
+            <option value="300">Sınırsız (300 mm²'ye kadar)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Kablo Ailesi (Üntel / Unika XLPE 90°C)</label>
+        <select id="rFamily" onchange="calcRobot()">
+          <option value="screened">Ekranlı Güç — Üntel M2XCH / Unika U-HFA m (0.6/1 kV)</option>
+          <option value="unscreened">Ekransız Güç — Üntel M2XH / Unika U-HF m (0.6/1 kV)</option>
+          <option value="vfd">VFD / Sürücü (EMC) — Üntel M2XCH-VFD / Unika U-HFA m EMC</option>
+          <option value="fr_scr">Yangına Dayanıklı Ekranlı (IEC 60331) — M2XCH-FFR / U-HFFRA m</option>
+          <option value="fr_unscr">Yangına Dayanıklı Ekransız (IEC 60331) — M2XH-FFR / U-HFFR m</option>
+          <option value="ctrl">Kontrol / Sinyal (250V) — Üntel FM2XCH / Unika U-HFAT m</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Damar Yapısı</label>
+          <select id="rCoreType" onchange="calcRobot()">
+            <option value="auto">Otomatik (En Uygun)</option>
+            <option value="multi3">3 Damarlı (3×S · IT / 3~)</option>
+            <option value="multi4">4 Damarlı (4×S · 3~+N veya 3~+PE)</option>
+            <option value="multi2">2 Damarlı (2×S · DC / 1~)</option>
+            <option value="single">Tek Damarlı (1×S · Faz Başına)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Devre / ΔU Limiti</label>
+          <select id="rCircuit" onchange="calcRobot()">
+            <option value="genel">Genel Dağıtım (≤ %6)</option>
+            <option value="kritik">Pano Ana Fider / Kritik (≤ %3)</option>
+            <option value="nav">Seyir Feneri (BV/RINA ≤ %5)</option>
+            <option value="aku24">24V Akü (Kritik Değil ≤ %10)</option>
+            <option value="motor">Motor Beslemesi (≤ %6)</option>
+          </select>
+        </div>
+      </div>
+
+      <details>
+        <summary>Mühendislik &amp; Klas Ayarları (cos φ, Sıcaklık, Grup, Yedek Pay)</summary>
+        <div class="row2">
+          <div class="field">
+            <label>Güç Faktörü <span>cos φ</span></label>
+            <input type="number" id="rCosPhi" value="0.85" min="0.2" max="1" step="0.05" inputmode="decimal" oninput="calcRobot()">
+          </div>
+          <div class="field">
+            <label>Frekans <span>(AC)</span></label>
+            <select id="rFreq" onchange="calcRobot()">
+              <option value="50">50 Hz</option>
+              <option value="60">60 Hz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>Ortam Sıcaklığı <span>(°C)</span></label>
+            <input type="number" id="rTa" value="45" min="20" max="75" step="5" inputmode="decimal" oninput="calcRobot()">
+          </div>
+          <div class="field">
+            <label>Döşeme / Grup <span>(k_g)</span></label>
+            <select id="rKg" onchange="calcRobot()">
+              <option value="1.00">≤ 6 kablo (k_g = 1.00)</option>
+              <option value="0.85" selected>&gt; 6 kablo tavada (k_g = 0.85)</option>
+              <option value="0.80">Sıkı demet / sıcak tavan (0.80)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>Tasarım Yedek Payı <span>(Güvenlik)</span></label>
+            <select id="rMargin" onchange="calcRobot()">
+              <option value="1.00">%0 (Tam Anma Akımı)</option>
+              <option value="1.10" selected>+%10 (Standart Tasarım Payı)</option>
+              <option value="1.20">+%20 (Sürekli / Ağır Servis)</option>
+              <option value="1.25">+%25 (Jeneratör / Ana Fider)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>İletken Sınıfı</label>
+            <select id="rCondClass" onchange="calcRobot()">
+              <option value="cl5t">Cl.5 Kalaylı (Marin Esnek)</option>
+              <option value="cl5p">Cl.5 Çıplak Bakır</option>
+              <option value="cl2p">Cl.2 Örgülü (Büyük Kesit)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="lbl">Tasarım Akımı (I_b)</div>
+          <div class="val" id="rOutIb">—</div>
+          <div class="det" id="rOutInom">—</div>
+        </div>
+        <div class="kpi ok">
+          <div class="lbl">Önerilen Tersane Çözümü</div>
+          <div class="val" id="rOutTop">—</div>
+          <div class="det" id="rOutTopDet">—</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Min. Koruma İletkeni (PE)</div>
+          <div class="val" id="rOutPE">—</div>
+          <div class="det">IEC 60092-352 Kuralı</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Seçilen Kablo Serisi</div>
+          <div class="val" id="rOutCode" style="font-size:15.5px;">—</div>
+          <div class="det" id="rOutStd">—</div>
+        </div>
+      </div>
+
+      <div id="rAlertBox" class="warn-box hidden" style="margin-top:0; margin-bottom:14px;"></div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="sec-title">Önerilen Kablo Kombinasyonları (Tersane Tercihi vs. Büyük Kesit Kıyaslaması)</div>
+        <div class="chip-row" id="rRuleChips"></div>
+        <div class="rec-grid" id="rCards"></div>
+        <div class="trick-box" id="rClassNotes" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab('viewRobot','rtCatalog', this)">Üntel &amp; Unika Kesit Tablosu (0.5–300 mm²)</button>
+          <button class="tab-btn" onclick="openTab('viewRobot','rtSeries', this)">Üntel ↔ Unika Ürün Eşleştirme</button>
+          <button class="tab-btn" onclick="openTab('viewRobot','rtReport', this)">Sipariş / BOQ Özeti</button>
+        </div>
+
+        <div id="rtCatalog" class="tab-pane active" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kesit</th>
+                <th>Iz 1c (A)</th>
+                <th>Iz 2c (A)</th>
+                <th>Iz 3c/4c (A)</th>
+                <th>R20 Cl.5T</th>
+                <th>~Çap 1c / 3c (mm)</th>
+                <th>Min. Bükülme 3c</th>
+                <th>~Ağırlık 1c / 3c (kg/km)</th>
+              </tr>
+            </thead>
+            <tbody id="rCatBody"></tbody>
+          </table>
+          <div class="sub" style="margin-top:8px;">
+            * Ampasite değerleri <strong>IEC 60092-352 Tablo B.4</strong> (90°C XLPE, 45°C ortam, k_g=1.00) bazlıdır. Dış çap ve ağırlıklar Üntel M2XCH / Unika U-HFA m tipik katalog değerleridir (±%5 tolerans; kesin glend/tava hesabı için sipariş öncesi üretici datasheet'i teyit edilmelidir).
+          </div>
+        </div>
+
+        <div id="rtSeries" class="tab-pane" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kullanım Amacı</th>
+                <th>Üntel Kodu</th>
+                <th>Unika Kodu</th>
+                <th>Gerilim &amp; Standart</th>
+                <th>Yapı &amp; Kritik Not</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ekransız Güç &amp; Aydınlatma</strong></td>
+                <td><strong>M2XH</strong> (FI/NOFI)</td>
+                <td><strong>U-HF m</strong></td>
+                <td>0.6/1 kV · IEC 60092-353</td>
+                <td>XLPE 90°C, SHF1, Halojensiz, Alev Geciktirici (IEC 60332-3-22 Cat A). Bükülme: 4×D (≤25mm) / 6×D.</td>
+              </tr>
+              <tr>
+                <td><strong>Ekranlı Güç &amp; Aydınlatma</strong></td>
+                <td><strong>M2XCH</strong> (FI/NOFI)</td>
+                <td><strong>U-HFA m</strong></td>
+                <td>0.6/1 kV · IEC 60092-353</td>
+                <td>XLPE 90°C, Bakır Örgü Ekran (≥%90) + Drain Wire (Unika), SHF1. Marin standart güç tercihi. Bükülme: 6×D.</td>
+              </tr>
+              <tr>
+                <td><strong>VFD / Frekans Sürücü (EMC)</strong></td>
+                <td><strong>M2XCH-VFD</strong></td>
+                <td><strong>U-HFA m EMC (VFD)</strong></td>
+                <td>0.6/1 kV · IEC 60092-353</td>
+                <td>%100 Cu/PES folyo + %90 örgü ekran, simetrik 3+3PE yapı. İnverter çıkış motorları için zorunlu EMC. Bükülme: 8×D.</td>
+              </tr>
+              <tr>
+                <td><strong>Yangına Dayanıklı (Ekransız)</strong></td>
+                <td><strong>M2XH-FFR</strong> (FE180)</td>
+                <td><strong>U-HFFR m</strong></td>
+                <td>0.6/1 kV · IEC 60331-21</td>
+                <td>Mika bant + XLPE 90°C, SHF1 (Turuncu/Yeşil/Siyah). Acil aydınlatma, yangın pompası, acil fiderler.</td>
+              </tr>
+              <tr>
+                <td><strong>Yangına Dayanıklı (Ekranlı)</strong></td>
+                <td><strong>M2XCH-FFR</strong> (FE180)</td>
+                <td><strong>U-HFFRA m</strong></td>
+                <td>0.6/1 kV · IEC 60331-21</td>
+                <td>Mika bant + XLPE 90°C + Bakır örgü ekran. Yangın alarmı, seyir feneri, köprüüstü acil güç, dümen.</td>
+              </tr>
+              <tr>
+                <td><strong>Kontrol / Sinyal / Haberleşme</strong></td>
+                <td><strong>FM2XH / FM2XCH</strong></td>
+                <td><strong>U-HFT m / U-HFAT m</strong></td>
+                <td>150/250 V · IEC 60092-376</td>
+                <td>⚠️ 250V sinyal/otomasyon/haberleşme içindir (pair/triple/quad). 230/400/440V ana güçte <strong>kullanılmaz</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="rtReport" class="tab-pane">
+          <div class="copy-bar" style="margin-top:0;">
+            <span class="sub">Kablo listesi (Cable Schedule) / sipariş teklifi için kopyalanabilir özet:</span>
+            <button class="btn-primary" id="btnCopyRobot" onclick="copyText('rReportBox','btnCopyRobot','Özeti Kopyala')">Özeti Kopyala</button>
+          </div>
+          <pre id="rReportBox"></pre>
         </div>
       </div>
     </div>
@@ -402,30 +728,40 @@
 </div>
 
 <script>
-// IEC 60228 (Max R20 ohm/km) + IEC 60092-352 Table B.4 (90°C XLPE, 45°C ambient) + IEC 60092-353 typical X at 50Hz
+// IEC 60228 (Max R20 ohm/km) + IEC 60092-352 Table B.4 (90°C XLPE, 45°C ambient) + IEC 60092-353 X50
+// Typical Screened XLPE (M2XCH / U-HFA m) OD (mm) & Weight (kg/km) for 1c, 2c, 3c, 4c
 const CABLES = [
-  { a: 0.5,  r5t: 40.1,   r5p: 39.0,   r2p: 36.0,   iz1: 10,  iz2: 8.5, iz3: 7,   x50: 0.125 },
-  { a: 0.75, r5t: 26.7,   r5p: 26.0,   r2p: 24.5,   iz1: 13,  iz2: 11,  iz3: 9,   x50: 0.122 },
-  { a: 1.0,  r5t: 20.0,   r5p: 19.5,   r2p: 18.1,   iz1: 18,  iz2: 15,  iz3: 13,  x50: 0.118 },
-  { a: 1.5,  r5t: 13.7,   r5p: 13.3,   r2p: 12.1,   iz1: 23,  iz2: 20,  iz3: 16,  x50: 0.115 },
-  { a: 2.5,  r5t: 8.21,   r5p: 7.98,   r2p: 7.41,   iz1: 30,  iz2: 26,  iz3: 21,  x50: 0.107 },
-  { a: 4,    r5t: 5.09,   r5p: 4.95,   r2p: 4.61,   iz1: 40,  iz2: 34,  iz3: 28,  x50: 0.100 },
-  { a: 6,    r5t: 3.39,   r5p: 3.30,   r2p: 3.08,   iz1: 52,  iz2: 44,  iz3: 36,  x50: 0.094 },
-  { a: 10,   r5t: 1.95,   r5p: 1.91,   r2p: 1.83,   iz1: 72,  iz2: 61,  iz3: 50,  x50: 0.090 },
-  { a: 16,   r5t: 1.24,   r5p: 1.21,   r2p: 1.15,   iz1: 96,  iz2: 82,  iz3: 67,  x50: 0.086 },
-  { a: 25,   r5t: 0.795,  r5p: 0.780,  r2p: 0.727,  iz1: 127, iz2: 108, iz3: 89,  x50: 0.085 },
-  { a: 35,   r5t: 0.565,  r5p: 0.554,  r2p: 0.524,  iz1: 157, iz2: 133, iz3: 110, x50: 0.083 },
-  { a: 50,   r5t: 0.393,  r5p: 0.386,  r2p: 0.387,  iz1: 196, iz2: 167, iz3: 137, x50: 0.082 },
-  { a: 70,   r5t: 0.277,  r5p: 0.272,  r2p: 0.268,  iz1: 242, iz2: 206, iz3: 169, x50: 0.080 },
-  { a: 95,   r5t: 0.210,  r5p: 0.206,  r2p: 0.193,  iz1: 293, iz2: 249, iz3: 205, x50: 0.080 },
-  { a: 120,  r5t: 0.164,  r5p: 0.161,  r2p: 0.153,  iz1: 339, iz2: 288, iz3: 237, x50: 0.079 },
-  { a: 150,  r5t: 0.132,  r5p: 0.129,  r2p: 0.124,  iz1: 389, iz2: 331, iz3: 273, x50: 0.079 },
-  { a: 185,  r5t: 0.108,  r5p: 0.106,  r2p: 0.0991, iz1: 444, iz2: 377, iz3: 311, x50: 0.078 },
-  { a: 240,  r5t: 0.0817, r5p: 0.0801, r2p: 0.0754, iz1: 522, iz2: 444, iz3: 366, x50: 0.078 },
-  { a: 300,  r5t: 0.0654, r5p: 0.0641, r2p: 0.0601, iz1: 601, iz2: 511, iz3: 420, x50: 0.077 }
+  { a: 0.5,  r5t: 40.1,   r5p: 39.0,   r2p: 36.0,   iz1: 10,  iz2: 8.5, iz3: 7,   x50: 0.125, od1: 4.8,  od2: 7.8,  od3: 8.3,  od4: 9.0,  w1: 32,   w2: 68,   w3: 82,   w4: 98 },
+  { a: 0.75, r5t: 26.7,   r5p: 26.0,   r2p: 24.5,   iz1: 13,  iz2: 11,  iz3: 9,   x50: 0.122, od1: 5.0,  od2: 8.2,  od3: 8.8,  od4: 9.6,  w1: 36,   w2: 76,   w3: 92,   w4: 112 },
+  { a: 1.0,  r5t: 20.0,   r5p: 19.5,   r2p: 18.1,   iz1: 18,  iz2: 15,  iz3: 13,  x50: 0.118, od1: 5.4,  od2: 8.6,  od3: 9.2,  od4: 10.1, w1: 42,   w2: 82,   w3: 98,   w4: 120 },
+  { a: 1.5,  r5t: 13.7,   r5p: 13.3,   r2p: 12.1,   iz1: 23,  iz2: 20,  iz3: 16,  x50: 0.115, od1: 5.8,  od2: 9.0,  od3: 10.0, od4: 11.0, w1: 50,   w2: 90,   w3: 110,  w4: 140 },
+  { a: 2.5,  r5t: 8.21,   r5p: 7.98,   r2p: 7.41,   iz1: 30,  iz2: 26,  iz3: 21,  x50: 0.107, od1: 6.2,  od2: 10.0, od3: 11.0, od4: 12.0, w1: 60,   w2: 120,  w3: 150,  w4: 190 },
+  { a: 4,    r5t: 5.09,   r5p: 4.95,   r2p: 4.61,   iz1: 40,  iz2: 34,  iz3: 28,  x50: 0.100, od1: 7.0,  od2: 11.5, od3: 12.4, od4: 13.6, w1: 82,   w2: 165,  w3: 215,  w4: 270 },
+  { a: 6,    r5t: 3.39,   r5p: 3.30,   r2p: 3.08,   iz1: 52,  iz2: 44,  iz3: 36,  x50: 0.094, od1: 7.8,  od2: 12.8, od3: 13.8, od4: 15.2, w1: 108,  w2: 225,  w3: 295,  w4: 375 },
+  { a: 10,   r5t: 1.95,   r5p: 1.91,   r2p: 1.83,   iz1: 72,  iz2: 61,  iz3: 50,  x50: 0.090, od1: 9.0,  od2: 15.2, od3: 16.4, od4: 18.0, w1: 160,  w2: 340,  w3: 455,  w4: 580 },
+  { a: 16,   r5t: 1.24,   r5p: 1.21,   r2p: 1.15,   iz1: 96,  iz2: 82,  iz3: 67,  x50: 0.086, od1: 10.4, od2: 17.8, od3: 19.2, od4: 21.2, w1: 230,  w2: 490,  w3: 660,  w4: 850 },
+  { a: 25,   r5t: 0.795,  r5p: 0.780,  r2p: 0.727,  iz1: 127, iz2: 108, iz3: 89,  x50: 0.085, od1: 12.2, od2: 21.2, od3: 22.8, od4: 25.4, w1: 340,  w2: 730,  w3: 990,  w4: 1280 },
+  { a: 35,   r5t: 0.565,  r5p: 0.554,  r2p: 0.524,  iz1: 157, iz2: 133, iz3: 110, x50: 0.083, od1: 13.6, od2: 23.8, od3: 25.8, od4: 28.6, w1: 450,  w2: 960,  w3: 1320, w4: 1710 },
+  { a: 50,   r5t: 0.393,  r5p: 0.386,  r2p: 0.387,  iz1: 196, iz2: 167, iz3: 137, x50: 0.082, od1: 15.6, od2: 27.6, od3: 29.2, od4: 32.8, w1: 620,  w2: 1320, w3: 1820, w4: 2360 },
+  { a: 70,   r5t: 0.277,  r5p: 0.272,  r2p: 0.268,  iz1: 242, iz2: 206, iz3: 169, x50: 0.080, od1: 17.5, od2: 28.5, od3: 30.5, od4: 34.5, w1: 830,  w2: 1780, w3: 2425, w4: 3150 },
+  { a: 95,   r5t: 0.210,  r5p: 0.206,  r2p: 0.193,  iz1: 293, iz2: 249, iz3: 205, x50: 0.080, od1: 19.7, od2: 31.0, od3: 33.2, od4: 38.0, w1: 1105, w2: 2360, w3: 3050, w4: 4020 },
+  { a: 120,  r5t: 0.164,  r5p: 0.161,  r2p: 0.153,  iz1: 339, iz2: 288, iz3: 237, x50: 0.079, od1: 21.6, od2: 36.2, od3: 39.2, od4: 43.8, w1: 1359, w2: 2920, w3: 3970, w4: 5180 },
+  { a: 150,  r5t: 0.132,  r5p: 0.129,  r2p: 0.124,  iz1: 389, iz2: 331, iz3: 273, x50: 0.079, od1: 24.0, od2: 39.8, od3: 43.0, od4: 48.0, w1: 1680, w2: 3600, w3: 4845, w4: 6350 },
+  { a: 185,  r5t: 0.108,  r5p: 0.106,  r2p: 0.0991, iz1: 444, iz2: 377, iz3: 311, x50: 0.078, od1: 26.5, od2: 44.2, od3: 47.8, od4: 53.5, w1: 2060, w2: 4420, w3: 5806, w4: 7650 },
+  { a: 240,  r5t: 0.0817, r5p: 0.0801, r2p: 0.0754, iz1: 522, iz2: 444, iz3: 366, x50: 0.078, od1: 29.8, od2: 49.8, od3: 54.0, od4: 60.5, w1: 2650, w2: 5680, w3: 7520, w4: 9850 },
+  { a: 300,  r5t: 0.0654, r5p: 0.0641, r2p: 0.0601, iz1: 601, iz2: 511, iz3: 420, x50: 0.077, od1: 33.2, od2: 55.8, od3: 60.5, od4: 67.5, w1: 3300, w2: 7050, w3: 9380, w4: 12200 }
 ];
 
 const SKIN50 = { 120: 1.01, 150: 1.02, 185: 1.03, 240: 1.045, 300: 1.07 };
+
+const FAMILIES = {
+  screened:   { untel: "M2XCH",     unika: "U-HFA m",     volt: "0.6/1 kV",  std: "IEC 60092-353", bend: 6, odMul: 1.00, wMul: 1.00, note: "Bakır örgü ekranlı (≥%90) XLPE marin güç kablosu." },
+  unscreened: { untel: "M2XH",      unika: "U-HF m",      volt: "0.6/1 kV",  std: "IEC 60092-353", bend: 6, odMul: 0.92, wMul: 0.88, note: "Ekransız XLPE marin güç ve aydınlatma kablosu (D≤25mm için 4×D)." },
+  vfd:        { untel: "M2XCH-VFD", unika: "U-HFA m EMC", volt: "0.6/1 kV",  std: "IEC 60092-353", bend: 8, odMul: 1.10, wMul: 1.18, note: "Çift ekranlı (Folyo+Örgü), simetrik 3+3PE frekans sürücü kablosu." },
+  fr_scr:     { untel: "M2XCH-FFR", unika: "U-HFFRA m",   volt: "0.6/1 kV",  std: "IEC 60331-21",  bend: 6, odMul: 1.06, wMul: 1.08, note: "Mika bantlı, yangına dayanıklı (FE180) ekranlı acil durum kablosu." },
+  fr_unscr:   { untel: "M2XH-FFR",  unika: "U-HFFR m",    volt: "0.6/1 kV",  std: "IEC 60331-21",  bend: 6, odMul: 0.98, wMul: 0.95, note: "Mika bantlı, yangına dayanıklı (FE180) ekransız acil durum kablosu." },
+  ctrl:       { untel: "FM2XCH",    unika: "U-HFAT m",    volt: "150/250 V", std: "IEC 60092-376", bend: 8, odMul: 0.96, wMul: 0.92, note: "Sadece 150/250V haberleşme, otomasyon ve kontrol devreleri içindir." }
+};
 
 const SYS = {
   dc24:  { label: "24V DC",       vNom: 24,  type: "dc",  defFreq: 0,  defLoad: 20,  defUnit: "A",  defArea: 10 },
@@ -435,6 +771,7 @@ const SYS = {
 };
 
 let curSys = "dc24";
+let curRSys = "ac400";
 let curMode = "klas";
 let lastRecArea = null;
 
@@ -447,7 +784,16 @@ function init() {
     sel.appendChild(o);
   });
   sel.value = "10";
+  buildCatalogTable();
   calc();
+  calcRobot();
+}
+
+function switchApp(app) {
+  document.getElementById("navDrop").classList.toggle("active", app === "drop");
+  document.getElementById("navRobot").classList.toggle("active", app === "robot");
+  document.getElementById("viewDrop").classList.toggle("hidden", app !== "drop");
+  document.getElementById("viewRobot").classList.toggle("hidden", app !== "robot");
 }
 
 function setMode(m) {
@@ -455,28 +801,7 @@ function setMode(m) {
   document.getElementById("mKlas").classList.toggle("active", m === "klas");
   document.getElementById("mSaha").classList.toggle("active", m === "saha");
   calc();
-}
-
-function setSys(s) {
-  curSys = s;
-  document.querySelectorAll(".volt-btn").forEach(b => b.classList.toggle("active", b.dataset.sys === s));
-  const cfg = SYS[s];
-  document.getElementById("srcVolt").value = cfg.vNom.toFixed(1);
-  document.getElementById("loadVal").value = cfg.defLoad;
-  document.getElementById("loadUnit").value = cfg.defUnit;
-  document.getElementById("areaSel").value = String(cfg.defArea);
-  const isAC = cfg.type !== "dc";
-  document.getElementById("acQuickRow").classList.toggle("hidden", !isAC);
-  document.getElementById("dcAdvRow").classList.toggle("hidden", isAC);
-  document.getElementById("motorAdvRow").classList.toggle("hidden", !isAC);
-  if (isAC) document.getElementById("freqHz").value = String(cfg.defFreq);
-  if (!isAC && document.getElementById("circuitType").value === "motor") {
-    document.getElementById("circuitType").value = "genel";
-  }
-  if (isAC && document.getElementById("circuitType").value === "aku24") {
-    document.getElementById("circuitType").value = "genel";
-  }
-  calc();
+  calcRobot();
 }
 
 function getR20(c, cls) {
@@ -561,7 +886,7 @@ function getClassRules(sysType, circuit) {
     bvLimit = 6; bvNote = "Klaslı gemi/yat genel sınırı %6 (üretici min. gerilimi kontrol edilmeli).";
     dnvLimit = 6; dnvNote = "Genel sınır %6; kritik navigasyon/otomasyonda ≤%3–%5 önerilir.";
     isoLimit = 3; isoNote = "EN ISO 13297 & ABYC E-11: Pano ana fideri / kritik elektronik maks. %3.";
-    primaryLimit = isLVdc ? 3 : 5;
+    primaryLimit = 3;
     trick = "<strong>Kritik Devre / Ana Fider Püf Noktası:</strong> Pano ana fiderinde %3'ün aşılması, alt dallarla birleştiğinde toplam zinciri (MSB→Tali→Yük) kolayca limit dışına taşır. 24V elektronik cihazlarda akü 22.8V'a indiğinde klemens gerilimi kesme eşiğinin (genelde 20–21V) üstünde kalmalıdır.";
   } else if (circuit === "aku24") {
     bvLimit = 10; bvNote = "IEC 60092-352 / BV / RINA: ≤50V akü beslemeli kritik olmayan devrelerde %10.";
@@ -603,6 +928,30 @@ function statusBadge(pct, limit, ampOk, collapse) {
   return ["b-bad", `RED (>%${limit})`];
 }
 
+function setSys(s, keepInputs) {
+  curSys = s;
+  document.querySelectorAll("[data-sys]").forEach(b => b.classList.toggle("active", b.dataset.sys === s));
+  const cfg = SYS[s];
+  document.getElementById("srcVolt").value = cfg.vNom.toFixed(1);
+  if (!keepInputs) {
+    document.getElementById("loadVal").value = cfg.defLoad;
+    document.getElementById("loadUnit").value = cfg.defUnit;
+    document.getElementById("areaSel").value = String(cfg.defArea);
+  }
+  const isAC = cfg.type !== "dc";
+  document.getElementById("acQuickRow").classList.toggle("hidden", !isAC);
+  document.getElementById("dcAdvRow").classList.toggle("hidden", isAC);
+  document.getElementById("motorAdvRow").classList.toggle("hidden", !isAC);
+  if (isAC && !keepInputs) document.getElementById("freqHz").value = String(cfg.defFreq);
+  if (!isAC && document.getElementById("circuitType").value === "motor") {
+    document.getElementById("circuitType").value = "genel";
+  }
+  if (isAC && document.getElementById("circuitType").value === "aku24") {
+    document.getElementById("circuitType").value = "genel";
+  }
+  calc();
+}
+
 function calc() {
   const cfg = SYS[curSys];
   const circuit = document.getElementById("circuitType").value;
@@ -628,6 +977,10 @@ function calc() {
     if (cfg.type === "dc") I_nom = P_w / cfg.vNom;
     else if (cfg.type === "ac1") I_nom = P_w / (cfg.vNom * cosPhi);
     else I_nom = P_w / (Math.sqrt(3) * cfg.vNom * cosPhi);
+  } else if (loadUnit === "kVA") {
+    const S_va = loadVal * 1000;
+    if (cfg.type === "dc" || cfg.type === "ac1") I_nom = S_va / cfg.vNom;
+    else I_nom = S_va / (Math.sqrt(3) * cfg.vNom);
   }
   const P_eff_kW = cfg.type === "dc"
     ? (I_nom * cfg.vNom) / 1000
@@ -639,7 +992,6 @@ function calc() {
   const res = evalCable(cable, p);
   const rules = getClassRules(cfg.type, circuit);
 
-  // KPIs
   const kpiDrop = document.getElementById("kpiDrop");
   kpiDrop.className = "kpi " + (res.collapse || !res.ampOk || res.pctTotal > rules.primaryLimit ? "bad" : (res.pctTotal > rules.primaryLimit * 0.85 ? "warn" : "ok"));
   document.getElementById("outDropPct").textContent = res.collapse ? "ÇÖKME" : `%${res.pctTotal.toFixed(2)}`;
@@ -655,7 +1007,6 @@ function calc() {
   document.getElementById("outAmp").textContent = `${res.I.toFixed(1)} / ${res.Iz.toFixed(0)} A`;
   document.getElementById("outTemp").textContent = `Doluluk: %${((res.I / res.Iz) * 100).toFixed(0)} · T_op ≈ ${res.T_op.toFixed(0)}°C`;
 
-  // Recommended min section
   let rec = null;
   for (const c of CABLES) {
     const r = evalCable(c, p);
@@ -674,7 +1025,6 @@ function calc() {
     btnRec.classList.add("hidden");
   }
 
-  // Class matrix
   const bBV = statusBadge(res.pctTotal, rules.bvLimit, res.ampOk, res.collapse);
   const bDNV = statusBadge(res.pctTotal, rules.dnvLimit, res.ampOk, res.collapse);
   const bISO = statusBadge(res.pctTotal, rules.isoLimit, res.ampOk, res.collapse);
@@ -693,7 +1043,6 @@ function calc() {
     </div>`;
   document.getElementById("trickBox").innerHTML = rules.trick;
 
-  // Motor DOL starting check
   const motorBox = document.getElementById("motorBox");
   if (cfg.type !== "dc" && circuit === "motor") {
     const mult = parseFloat(document.getElementById("startMult").value) || 6.0;
@@ -709,7 +1058,6 @@ function calc() {
     motorBox.style.display = "none";
   }
 
-  // Cross-section table
   const tb = document.getElementById("sizeTableBody");
   tb.innerHTML = "";
   CABLES.forEach(c => {
@@ -730,7 +1078,6 @@ function calc() {
     tb.appendChild(tr);
   });
 
-  // Method Comparison
   const idealR20 = 17.241 / cable.a;
   const fAC = cfg.type === "ac3" ? Math.sqrt(3) : 2;
   const idealDU = cfg.type === "dc"
@@ -744,7 +1091,6 @@ function calc() {
     <tr><td><strong>Saha / Fiziksel (IEC 60228 + X + T_op)</strong></td><td>Gerçek T_op = ${rSaha.T_op.toFixed(0)}°C</td><td>${rSaha.dU.toFixed(2)} V</td><td><strong>%${rSaha.pctTotal.toFixed(2)}</strong></td></tr>
     <tr><td><strong>Klas / Onay (IEC 60092-352 Worst-Case)</strong></td><td>90°C maks. iletken</td><td>${rKlas.dU.toFixed(2)} V</td><td><strong>%${rKlas.pctTotal.toFixed(2)}</strong></td></tr>`;
 
-  // Report text
   document.getElementById("reportBox").textContent =
 `MARİN GERİLİM DÜŞÜMÜ HESAP ÖZETİ (IEC 60228 / IEC 60092-352)
 ------------------------------------------------------------
@@ -768,19 +1114,388 @@ function applyRec() {
   }
 }
 
-function openTab(id, btn) {
-  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+/* ==================== BÖLÜM 2: KABLO SEÇİM ROBOTU ==================== */
+function setRSys(s) {
+  curRSys = s;
+  document.querySelectorAll("[data-rsys]").forEach(b => b.classList.toggle("active", b.dataset.rsys === s));
+  const cfg = SYS[s];
+  if (cfg.type === "dc") {
+    document.getElementById("rLoadUnit").value = "Ah";
+    document.getElementById("rLoadVal").value = 200;
+    document.getElementById("rLength").value = 12;
+  } else if (cfg.type === "ac1") {
+    document.getElementById("rLoadUnit").value = "kW";
+    document.getElementById("rLoadVal").value = 5;
+    document.getElementById("rFreq").value = "50";
+  } else if (s === "ac400") {
+    document.getElementById("rLoadUnit").value = "kVA";
+    document.getElementById("rLoadVal").value = 250;
+    document.getElementById("rFreq").value = "50";
+  } else {
+    document.getElementById("rLoadUnit").value = "kVA";
+    document.getElementById("rLoadVal").value = 400;
+    document.getElementById("rFreq").value = "60";
+  }
+  onRUnitChange();
+}
+
+function onRUnitChange() {
+  const u = document.getElementById("rLoadUnit").value;
+  document.getElementById("rAhBox").classList.toggle("hidden", u !== "Ah");
+  calcRobot();
+}
+
+function onCRatePreset() {
+  const pre = document.getElementById("rCRatePreset").value;
+  if (pre !== "custom") document.getElementById("rCRateVal").value = pre;
+  calcRobot();
+}
+
+function calcPE(totalPhaseArea) {
+  if (totalPhaseArea <= 1.5) return 1.5;
+  if (totalPhaseArea <= 16) return totalPhaseArea;
+  const req = Math.max(16, totalPhaseArea * 0.5);
+  const std = CABLES.find(c => c.a >= req);
+  return std ? std.a : Math.ceil(req);
+}
+
+function getCoreGeom(c, modeKey, fam) {
+  let od = c.od3, wt = c.w3, cores = 3, izKey = "3c";
+  if (modeKey === "single") { od = c.od1; wt = c.w1; cores = 1; izKey = "1c"; }
+  else if (modeKey === "multi2") { od = c.od2; wt = c.w2; cores = 2; izKey = "2c"; }
+  else if (modeKey === "multi4") { od = c.od4; wt = c.w4; cores = 4; izKey = "3c"; }
+  od = +(od * fam.odMul).toFixed(1);
+  wt = Math.round(wt * fam.wMul);
+  const bendMult = (fam.untel === "M2XH" || fam.untel === "M2XH-FFR") && od <= 25 ? 4 : fam.bend;
+  return { od, wt, cores, izKey, bendMm: Math.round(od * bendMult), bendMult };
+}
+
+function formatCableNotation(sysType, coreMode, nPar, area) {
+  if (coreMode === "single") {
+    const phaseCnt = sysType === "ac3" ? 3 : 2;
+    if (nPar === 1) return `${phaseCnt} × (1×${area} mm²)`;
+    return `${nPar} × [${phaseCnt}×(1×${area} mm²)]`;
+  }
+  const cNum = coreMode === "multi2" ? 2 : (coreMode === "multi4" ? 4 : 3);
+  if (nPar === 1) return `1 × (${cNum}×${area} mm²)`;
+  return `${nPar} × (${cNum}×${area} mm²)`;
+}
+
+function totalCableCount(sysType, coreMode, nPar) {
+  if (coreMode === "single") return nPar * (sysType === "ac3" ? 3 : 2);
+  return nPar;
+}
+
+function buildCandidates(sysType, pBase, limitPct, maxPref, coreChoice, famKey) {
+  const fam = FAMILIES[famKey];
+  const minArea = famKey === "ctrl" ? 0.75 : 1.5;
+
+  let modes = [];
+  if (coreChoice !== "auto") {
+    modes = [coreChoice];
+  } else if (sysType === "ac3") {
+    modes = ["multi3", "multi4", "single"];
+  } else {
+    modes = ["multi2", "single"];
+  }
+
+  modes = modes.filter(m => {
+    if (sysType === "ac3" && m === "multi2") return false;
+    if (sysType !== "ac3" && (m === "multi3" || m === "multi4")) return false;
+    return true;
+  });
+  if (modes.length === 0) modes = sysType === "ac3" ? ["multi3"] : ["multi2"];
+
+  const allValid = [];
+  for (const m of modes) {
+    const izKey = m === "single" ? "1c" : (m === "multi2" ? "2c" : "3c");
+    for (let nPar = 1; nPar <= 8; nPar++) {
+      for (const c of CABLES) {
+        if (c.a < minArea) continue;
+        if (nPar > 1 && c.a < 16) continue;
+        if (nPar > 1 && m !== "single" && c.a > 120) continue;
+        if (m !== "single" && c.a > 240) continue;
+
+        const r = evalCable(c, { ...pBase, nPar, coreCfg: izKey });
+        if (!r.collapse && r.ampOk && r.pctTotal <= limitPct) {
+          const g = getCoreGeom(c, m, fam);
+          const physCables = totalCableCount(sysType, m, nPar);
+          const totalCu = nPar * c.a;
+          const totalWtPerKm = g.wt * physCables;
+          const totalWtProj = (totalWtPerKm * pBase.L) / 1000;
+          const withinPref = c.a <= maxPref;
+          allValid.push({
+            coreMode: m, izKey, nPar, area: c.a, r, g, physCables,
+            totalCu, totalWtPerKm, totalWtProj, withinPref,
+            notation: formatCableNotation(sysType, m, nPar, c.a)
+          });
+          break;
+        }
+      }
+    }
+  }
+  return allValid;
+}
+
+function pickBestOptions(allValid, maxPref, coreChoice) {
+  if (allValid.length === 0) return [];
+  const chosen = [];
+  const addUnique = (item, tag, style) => {
+    if (!item) return;
+    if (chosen.some(x => x.item.coreMode === item.coreMode && x.item.nPar === item.nPar && x.item.area === item.area)) return;
+    chosen.push({ item, tag, style });
+  };
+
+  const prefList = allValid.filter(x => x.withinPref);
+  const prefMulti = prefList.filter(x => x.coreMode !== "single").sort((a, b) => (a.nPar - b.nPar) || (a.totalCu - b.totalCu) || (a.totalWtPerKm - b.totalWtPerKm));
+  const prefSingle = prefList.filter(x => x.coreMode === "single").sort((a, b) => (a.nPar - b.nPar) || (a.totalCu - b.totalCu));
+
+  if (prefMulti.length > 0) {
+    addUnique(prefMulti[0], `⭐ Tersane Önerisi (≤${maxPref} mm²)`, "best");
+    const softer = prefMulti.find(x => x.area <= 70 && x.area < prefMulti[0].area && x.nPar <= 6);
+    if (softer) addUnique(softer, "Esnek Alternatif (≤70 mm²)", "alt");
+  }
+  if (prefSingle.length > 0) {
+    const tag = chosen.length === 0 ? `⭐ Tersane Önerisi (1c ≤${maxPref} mm²)` : `Tek Damarlı (1c ≤${maxPref} mm²)`;
+    addUnique(prefSingle[0], tag, chosen.length === 0 ? "best" : "alt");
+  }
+
+  const bigSingleRun = allValid.filter(x => x.nPar === 1 && !x.withinPref).sort((a, b) => a.area - b.area);
+  if (bigSingleRun.length > 0) {
+    addUnique(bigSingleRun[0], `Katalog Büyük Kesit (1 Hat · >${maxPref} mm²)`, "big");
+  } else {
+    const anySmallerN = allValid.filter(x => !x.withinPref).sort((a, b) => (a.nPar - b.nPar) || (a.area - b.area));
+    if (anySmallerN.length > 0) addUnique(anySmallerN[0], `Katalog Büyük Kesit (>${maxPref} mm²)`, "big");
+  }
+
+  if (coreChoice === "auto") {
+    const m4 = prefList.find(x => x.coreMode === "multi4");
+    if (m4 && chosen.length < 4) addUnique(m4, "4 Damarlı (3~+N / 3~+PE)", "alt");
+  }
+
+  if (chosen.length === 0) {
+    allValid.sort((a, b) => (a.nPar - b.nPar) || (a.totalCu - b.totalCu));
+    addUnique(allValid[0], "Önerilen Çözüm", "best");
+  }
+
+  return chosen.slice(0, 4);
+}
+
+function calcRobot() {
+  const cfg = SYS[curRSys];
+  const val = Math.max(0.01, parseFloat(document.getElementById("rLoadVal").value) || 0.01);
+  const unit = document.getElementById("rLoadUnit").value;
+  const cRate = Math.max(0.05, parseFloat(document.getElementById("rCRateVal").value) || 1.0);
+  const L = Math.max(0.5, parseFloat(document.getElementById("rLength").value) || 10);
+  const maxPref = parseInt(document.getElementById("rMaxPref").value, 10) || 95;
+  const famKey = document.getElementById("rFamily").value;
+  const fam = FAMILIES[famKey];
+  const coreChoice = document.getElementById("rCoreType").value;
+  const circuit = document.getElementById("rCircuit").value;
+  const cosPhi = cfg.type === "dc" ? 1 : Math.min(1, Math.max(0.2, parseFloat(document.getElementById("rCosPhi").value) || 0.85));
+  const freq = cfg.type === "dc" ? 0 : parseInt(document.getElementById("rFreq").value, 10);
+  const Ta = Math.min(80, Math.max(10, parseFloat(document.getElementById("rTa").value) || 45));
+  const kg = parseFloat(document.getElementById("rKg").value) || 0.85;
+  const margin = parseFloat(document.getElementById("rMargin").value) || 1.10;
+  const condClass = document.getElementById("rCondClass").value;
+
+  let I_nom = val;
+  let extraUnitNote = "";
+  if (unit === "kVA") {
+    if (cfg.type === "ac3") I_nom = (val * 1000) / (Math.sqrt(3) * cfg.vNom);
+    else I_nom = (val * 1000) / cfg.vNom;
+    extraUnitNote = cfg.type === "dc" ? " (DC'de kVA≈kW)" : "";
+  } else if (unit === "kW") {
+    if (cfg.type === "dc") I_nom = (val * 1000) / cfg.vNom;
+    else if (cfg.type === "ac1") I_nom = (val * 1000) / (cfg.vNom * cosPhi);
+    else I_nom = (val * 1000) / (Math.sqrt(3) * cfg.vNom * cosPhi);
+  } else if (unit === "Ah") {
+    I_nom = val * cRate;
+    extraUnitNote = ` (${cRate}C deşarj)`;
+  }
+
+  const I_design = I_nom * margin;
+  document.getElementById("rCalcHint").textContent = `= ${I_nom.toFixed(1)} A anma${extraUnitNote}`;
+
+  const rules = getClassRules(cfg.type, circuit);
+  const limitPct = rules.primaryLimit;
+
+  const pBase = {
+    sysType: cfg.type, V_nom: cfg.vNom, V_src: cfg.vNom, I_nom: I_design, L, nPar: 1,
+    freq, cosPhi, upstreamPct: 0, Ta, condClass, kg, coreCfg: "3c", Rk: 0, dcLoadModel: "cc", mode: curMode
+  };
+
+  const alertBox = document.getElementById("rAlertBox");
+  const alerts = [];
+  if (famKey === "ctrl" && cfg.vNom >= 230) {
+    alerts.push(`<strong>Gerilim Sınıfı Uyarısı:</strong> <strong>Unika U-HFAT m</strong> ve <strong>Üntel FM2XCH</strong> <strong>150/250 V (IEC 60092-376)</strong> haberleşme/kontrol kablolarıdır! ${cfg.label} güç devresinde kullanılamaz; güç için <strong>0.6/1 kV (Üntel M2XCH / Unika U-HFA m)</strong> seçmelisin.`);
+  }
+  if (unit === "Ah" && cfg.type !== "dc") {
+    alerts.push(`<strong>Ah Girişi Notu:</strong> Ah birimi normalde DC akü/ESS devreleri içindir; ${cfg.label} tarafında inverter/şarj akımı yerine doğrudan DC akü gerilimini (24V DC) seçmek daha doğrudur.`);
+  }
+  if (circuit === "nav" && famKey !== "fr_scr" && famKey !== "fr_unscr") {
+    alerts.push(`<strong>Klas Püf Noktası (Seyir Feneri):</strong> Acil durum / seyir feneri hatlarında yangın bölgesinden geçiş varsa klaslar genellikle <strong>Yangına Dayanıklı (IEC 60331 — M2XCH-FFR / U-HFFRA m)</strong> kablo ister.`);
+  }
+  if (alerts.length > 0) {
+    alertBox.innerHTML = alerts.join("<br>");
+    alertBox.classList.remove("hidden");
+  } else {
+    alertBox.classList.add("hidden");
+  }
+
+  const allValid = buildCandidates(cfg.type, pBase, limitPct, maxPref, coreChoice, famKey);
+  const options = pickBestOptions(allValid, maxPref, coreChoice);
+
+  document.getElementById("rOutIb").textContent = `${I_design.toFixed(1)} A`;
+  document.getElementById("rOutInom").textContent = `Anma: ${I_nom.toFixed(1)} A (Yedek: +%${Math.round((margin - 1) * 100)})`;
+  document.getElementById("rOutCode").textContent = `${fam.untel} / ${fam.unika}`;
+  document.getElementById("rOutStd").textContent = `${fam.volt} · ${fam.std}`;
+
+  if (options.length > 0) {
+    const top = options[0].item;
+    const peTotal = calcPE(top.totalCu);
+    document.getElementById("rOutTop").textContent = top.notation;
+    document.getElementById("rOutTopDet").textContent = `Iz: ${top.r.Iz.toFixed(0)} A · ΔU: %${top.r.pctTotal.toFixed(2)} (≤%${limitPct})`;
+    document.getElementById("rOutPE").textContent = top.nPar > 1
+      ? `${peTotal} mm² (veya ${top.nPar}×${calcPE(top.area)})`
+      : `${peTotal} mm²`;
+  } else {
+    document.getElementById("rOutTop").textContent = "Limit Aşıldı";
+    document.getElementById("rOutTopDet").textContent = "8× paralel ile bile kurtarmıyor";
+    document.getElementById("rOutPE").textContent = "—";
+  }
+
+  document.getElementById("rRuleChips").innerHTML = `
+    <span class="chip">Sistem: ${cfg.label}</span>
+    <span class="chip">Limit ΔU ≤ %${limitPct}</span>
+    <span class="chip">Ortam: ${Ta}°C · k_g=${kg}</span>
+    <span class="chip">Tercih: ≤${maxPref} mm²</span>
+    <span class="chip">Hesap: ${curMode === "klas" ? "90°C Klas" : "T_op Saha"}</span>`;
+
+  const cardsEl = document.getElementById("rCards");
+  if (options.length === 0) {
+    cardsEl.innerHTML = `<div class="warn-box" style="margin:0;">Bu akım (${I_design.toFixed(0)} A) ve mesafe (${L} m) için seçili limitte (≤%${limitPct}) 8× paralel kablo dahi yetmiyor. Sistem gerilimini yükseltmeyi, mesafeyi kısaltmayı veya daha büyük kesit/bara kanalını değerlendirin.</div>`;
+  } else {
+    cardsEl.innerHTML = options.map(opt => {
+      const it = opt.item;
+      const fillPct = (I_design / it.r.Iz) * 100;
+      const peNote = it.coreMode === "multi4" ? "4. damar N veya PE" : `Ayrı/ortak PE ≥ ${calcPE(it.totalCu)} mm²`;
+      return `
+      <div class="rec-card ${opt.style}">
+        <div>
+          <div class="rec-head">
+            <div>
+              <div class="rec-code">${it.notation}</div>
+              <div class="rec-brand">Üntel ${fam.untel} / Unika ${fam.unika}</div>
+            </div>
+            <span class="badge ${opt.style === "best" ? "b-ok" : (opt.style === "big" ? "b-warn" : "b-blue")}">${opt.tag}</span>
+          </div>
+        </div>
+        <div class="rec-metrics">
+          <div><span>Taşıma Kapasitesi (Iz)</span><strong>${it.r.Iz.toFixed(0)} A (%${fillPct.toFixed(0)} dolu)</strong></div>
+          <div><span>Gerilim Düşümü (ΔU)</span><strong>%${it.r.pctTotal.toFixed(2)} (${it.r.dU.toFixed(2)} V)</strong></div>
+          <div><span>Tek Kablo Çap / Bükülme</span><strong>Ø ${it.g.od} mm · R ≥ ${it.g.bendMm} mm</strong></div>
+          <div><span>Proje Ağırlığı (${L} m)</span><strong>${it.totalWtProj.toFixed(0)} kg (${it.physCables} hat)</strong></div>
+        </div>
+        <div class="rec-foot">
+          <span class="rec-note">${peNote} · Faz Cu: ${it.totalCu} mm²</span>
+          <button class="btn-outline" onclick="sendToDrop('${curRSys}', ${I_design.toFixed(2)}, ${L}, ${it.nPar}, ${it.area}, '${it.izKey}', '${circuit}', ${freq}, ${cosPhi}, ${Ta}, ${kg}, '${condClass}')">Düşümde İncele →</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  const hasPar = options.some(o => o.item.nPar > 1);
+  const has1c = options.some(o => o.item.coreMode === "single");
+  let classTxt = `<strong>Klas &amp; Tersane Uygulama Notu (IEC 60092-352):</strong> ${fam.note} `;
+  if (hasPar) {
+    classTxt += `<strong>Paralel Kablo Kuralı:</strong> Paralel çekilen tüm kablolar birebir <u>aynı kesit, aynı tip ve aynı uzunlukta</u> olmalı, aynı güzergâhtan gidip aynı bara/şalter noktasına bağlanmalıdır. `;
+  }
+  if (has1c && cfg.type === "ac3") {
+    classTxt += `<strong>Tek Damarlı AC Kuralı:</strong> 3-faz tek damarlı (1×S) kablolarda her paralel grup kendi içinde <u>trefoil (L1-L2-L3 üçgen)</u> bağlanmalı ve metal geçişlerde manyetik olmayan (alüminyum/pirinç) glend plakası kullanılmalıdır. `;
+  }
+  classTxt += `95 mm² üzeri çok damarlı kablolarda dış çap >39 mm ve bükülme yarıçapı >240–350 mm'ye çıktığı için tersanede pano içi sonlandırma ve tava dönüşlerinde <strong>≤95 mm² paralel</strong> çözümler büyük montaj avantajı sağlar.`;
+  document.getElementById("rClassNotes").innerHTML = classTxt;
+
+  const lines = options.map((o, i) => {
+    const it = o.item;
+    return `${i + 1}) [${o.tag}] ${it.notation} — Üntel ${fam.untel} / Unika ${fam.unika}
+   Iz = ${it.r.Iz.toFixed(0)} A | ΔU = %${it.r.pctTotal.toFixed(2)} (${it.r.dU.toFixed(2)} V) | Ø ${it.g.od} mm (Rmin ${it.g.bendMm} mm) | Toplam Boy: ${it.physCables * L} m (~${it.totalWtProj.toFixed(0)} kg)`;
+  }).join("\n");
+
+  document.getElementById("rReportBox").textContent =
+`MARİN KABLO SEÇİM ROBOTU ÖZETİ (ÜNTEL / UNİKA · IEC 60092-352)
+--------------------------------------------------------------
+Sistem      : ${cfg.label}${cfg.type !== "dc" ? ` @ ${freq} Hz, cos φ = ${cosPhi}` : ""}
+Yük         : ${val} ${unit}${extraUnitNote} → Anma ${I_nom.toFixed(1)} A | Tasarım I_b = ${I_design.toFixed(1)} A (+%${Math.round((margin - 1) * 100)})
+Mesafe      : ${L} m (Tek Yön) | Limit ΔU ≤ %${limitPct} | Ortam: ${Ta}°C | k_g = ${kg}
+Kablo Ailesi: Üntel ${fam.untel} / Unika ${fam.unika} (${fam.volt}, ${fam.std})
+Tersane Tercihi: Maks. ${maxPref} mm²
+--------------------------------------------------------------
+ÖNERİLEN SEÇENEKLER:
+${lines || "Uygun seçenek bulunamadı."}`;
+}
+
+function sendToDrop(sys, I_val, L, nPar, area, izKey, circuit, freq, cosPhi, Ta, kg, condClass) {
+  setSys(sys, true);
+  document.getElementById("loadVal").value = I_val;
+  document.getElementById("loadUnit").value = "A";
+  document.getElementById("lengthM").value = L;
+  const nSel = document.getElementById("nPar");
+  if (![...nSel.options].some(o => Number(o.value) === nPar)) {
+    const opt = document.createElement("option");
+    opt.value = String(nPar);
+    opt.textContent = `${nPar} × Paralel`;
+    nSel.appendChild(opt);
+  }
+  nSel.value = String(nPar);
+  document.getElementById("areaSel").value = String(area);
+  document.getElementById("coreConfig").value = izKey;
+  document.getElementById("circuitType").value = circuit;
+  if (SYS[sys].type !== "dc") {
+    document.getElementById("freqHz").value = String(freq);
+    document.getElementById("cosPhi").value = cosPhi;
+  }
+  document.getElementById("ambTemp").value = Ta;
+  document.getElementById("groupFactor").value = kg.toFixed(2);
+  document.getElementById("condClass").value = condClass;
+  calc();
+  switchApp("drop");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function buildCatalogTable() {
+  const tb = document.getElementById("rCatBody");
+  tb.innerHTML = CABLES.map(c => {
+    const mark = c.a === 70 || c.a === 95 ? ' style="background:#eef6ff; font-weight:700;"' : "";
+    const bend3 = Math.round(c.od3 * 6);
+    return `<tr${mark}>
+      <td>${c.a} mm²${c.a === 95 ? " ★" : ""}</td>
+      <td>${c.iz1}</td>
+      <td>${c.iz2}</td>
+      <td>${c.iz3}</td>
+      <td>${c.r5t}</td>
+      <td>${c.od1} / ${c.od3}</td>
+      <td>${bend3} mm</td>
+      <td>${c.w1} / ${c.w3}</td>
+    </tr>`;
+  }).join("");
+}
+
+function openTab(scopeId, tabId, btn) {
+  const scope = document.getElementById(scopeId);
+  scope.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  scope.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
   btn.classList.add("active");
 }
 
-function copyReport() {
-  const txt = document.getElementById("reportBox").textContent;
-  const btn = document.getElementById("btnCopy");
+function copyText(preId, btnId, defLabel) {
+  const txt = document.getElementById(preId).textContent;
+  const btn = document.getElementById(btnId);
   const done = () => {
     btn.textContent = "Kopyalandı ✓";
-    setTimeout(() => { btn.textContent = "Raporu Kopyala"; }, 1800);
+    setTimeout(() => { btn.textContent = defLabel; }, 1800);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
